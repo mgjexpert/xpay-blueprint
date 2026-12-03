@@ -2181,3 +2181,12 @@ The existing XPAYMENTS codebase is a recovery asset, not an architectural constr
 The new architecture must preserve useful functionality while eliminating legacy security weaknesses, undocumented dependencies and inconsistent payment behavior.
 
 **Build the platform around the approved architecture. Do not allow the limitations of the historical implementation to define the future product.**
+
+
+---
+
+# Technical Documentation
+
+The detailed, modular specifications are maintained in [docs/README.md](docs/README.md). This includes product definition, system architecture, public API proposal, payment lifecycle, security baseline, legacy recovery plan and ADR-0001.
+
+The root Blueprint remains the consolidated strategic baseline. Detailed documents are drafts until explicitly approved; implementation and production readiness must be demonstrated through tests and operational evidence.
