@@ -138,3 +138,5 @@ Rationale:
 | Repo clones (backend, checkout, blueprint) | `/home/z/xpay-m0/repos/` |
 
 The isolated cluster and working copies remain available for M1 migration design (dry-run ETL source). They contain live secret material and must remain access-restricted and be destroyed after migration sign-off.
+
+**Post-M0 status note (sandbox reset, 2026-12-04):** the analysis sandbox described above was destroyed by a platform reset after these reports were published. Nothing irreplaceable was lost: the original backups remain untouched (SHA-256 re-verified post-reset: `6ce4efa9…` DB dump, `8739c76e…` storage ZIP), all findings are preserved in these published reports, and the isolated-restore procedure (Database Recovery Report §2) is fully repeatable from the archive. For M1 dry-run ETL, re-execute the isolated restore from the original backup. The destruction of the working set also completes, ahead of schedule, the containment goal above: no copy of the live secret material remains outside the original backup archive and the reports' aggregate counts.

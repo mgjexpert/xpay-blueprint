@@ -86,7 +86,7 @@ Plus the standing security gate: **no live payments** until S1–S3, S7 remediat
 
 ## 7. What M1 inherits
 
-- **Isolated cluster + evidence set** (`/home/z/xpay-m0/`): dry-run ETL source for migration design (Legacy Recovery Plan R5). Contains live secret material — access-restricted, destroy after migration sign-off.
+- **Backup archive + restore procedure (the durable evidence):** the M0 analysis sandbox (isolated cluster, decompressed dump, derived inventories, repo clones) was destroyed in a sandbox reset after these reports were published — it was always disposable. What persists: the original backup archive (SHA-256 re-verified post-reset), the complete findings in these published reports, and the repeatable isolated-restore procedure (Database Recovery Report §2). For M1 dry-run ETL (Legacy Recovery Plan R5), re-execute the isolated restore from the archive; do not treat the M0 cluster as a living artifact.
 - **Recovery set** (RECOVERY-DECISIONS §3): the strategic-merge base is identified — main + control-plane-v2 + payout v42 + misticpay + observer, verified against the DB schema.
 - **Credential rotation register** (RECOVERY-DECISIONS §5): mandatory before any environment opens to traffic.
 - **Open questions** (LEGACY-INVENTORY §8): production branch identification, key liveness, ecosystem scoping, orphan-branch disposition.
