@@ -12,6 +12,11 @@ This directory decomposes the Master Project Blueprint into maintainable product
 | DOC-03 | [Payment Lifecycle](04-payment-engine/PAYMENT-LIFECYCLE.md) | Canonical state machine, idempotency and failure semantics | Draft for validation |
 | DOC-04 | [Security Baseline](05-security/SECURITY-BASELINE.md) | Release-blocking security controls | Mandatory baseline; implementation evidence pending |
 | DOC-05 | [Legacy Recovery Plan](10-recovery/LEGACY-RECOVERY-PLAN.md) | Evidence preservation, classification and migration gates | Draft execution plan |
+| M0-R0 | [Legacy Inventory](10-recovery/LEGACY-INVENTORY.md) | M0 evidence: backup validation, repository census, production-lineage finding | Complete; awaiting human review |
+| M0-R1 | [Database Recovery Report](10-recovery/DATABASE-RECOVERY-REPORT.md) | M0 evidence: isolated restore, schema/data inventory, Prisma divergence, secrets at rest | Complete; awaiting human review |
+| M0-R2 | [Branch Reconciliation](10-recovery/BRANCH-RECONCILIATION.md) | M0 evidence: 68 branches classified REUSE/RECOVER/REBUILD/REJECT/UNKNOWN; hotpatch truth table | Complete; awaiting human review |
+| M0-R3 | [Recovery Decisions](10-recovery/RECOVERY-DECISIONS.md) | Module verdicts, security re-validation (S1–S14 + N1–N5), rotation register, pending decisions | Complete; awaiting human approval |
+| M0-R4 | [M0 Final Report](10-recovery/M0-FINAL-REPORT.md) | Consolidated M0 outcome: evidence, limitations, red-line compliance, M1 gate | Complete; awaiting human approval |
 | ADR-0001 | [Architecture Decision Records](adr/ADR-0001-partial-rebuild.md) | Record of the partial-rebuild decision | Proposed; ratification pending |
 
 ## Source-of-truth rules
@@ -29,6 +34,10 @@ This directory decomposes the Master Project Blueprint into maintainable product
 - Modes: Observer and Orchestrated must remain distinct per transaction.
 - Database: a new Supabase project is a candidate foundation; historical backups must first be restored in isolation.
 - Live payments: blocked until security, legal/commercial, operational and end-to-end acceptance gates are met.
+
+## M0 status (2026-12-04)
+
+Mission XPAY-M0 (legacy recovery and evidence reconciliation) is complete. The historical database backup restored 100/100 tables in isolation; all security findings were re-confirmed and quantified; all 68 non-main branches were classified; no red line was violated. M1 remains gated on the pending decisions recorded in [M0 Final Report §6](10-recovery/M0-FINAL-REPORT.md) (A, B, F at minimum).
 
 ## Recommended next sequence
 
